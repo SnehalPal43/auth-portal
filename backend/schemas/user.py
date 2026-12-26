@@ -75,3 +75,14 @@ class DashboardResponse(BaseModel):
     message: str
     user: UserResponse
     summary: DashboardSummary
+
+
+class UserMediaResponse(BaseModel):
+    id: int
+    user_id: int
+    url: str
+    media_type: str
+    original_filename: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

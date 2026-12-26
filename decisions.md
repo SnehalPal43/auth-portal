@@ -13,3 +13,8 @@
 | 2026-12-26 | Store JWT in `httpOnly`, `SameSite=Lax` cookie with `COOKIE_SECURE` env flag | Protects tokens from XSS/CSRF; keeps local HTTP dev working and supports HTTPS in prod |
 | 2026-12-26 | Uniform `401` (`"Invalid email or password."`) on login failure | Prevents email enumeration (including >72-byte password check returning `False` in `verify_password`) |
 | 2026-12-26 | Add `react-router-dom` for `/login`, `/register`, `/dashboard` | Standard client-side routing with `ProtectedRoute` gating `/dashboard` |
+| 2026-12-26 | Validate uploaded images by MIME type, extension, 2 MB cap, and magic bytes | Prevents spoofed non-image uploads without adding Pillow |
+| 2026-12-26 | Upload to Cloudinary backend-only with deterministic `public_id` (`user_<id>`) and `overwrite=True` | Keeps API secrets off the frontend and avoids orphaned avatar files |
+| 2026-12-26 | Defer `PUT /users/profile` | Keeping this feature strictly scoped to profile image upload |
+| 2026-12-26 | Separate `user_media` table for uploaded videos | `create_all` creates new tables cleanly without altering existing `users`, and supports multiple videos per user |
+| 2026-12-26 | Validate videos by MIME type, extension, 10 MB cap, and MP4/WEBM magic bytes; unique `public_id` per upload | Reuses backend-only Cloudinary service without overwriting previous videos or breaking image upload |

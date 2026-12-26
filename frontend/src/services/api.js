@@ -29,11 +29,14 @@ function parseApiError(data, status) {
 }
 
 async function request(path, options = {}) {
+  const isFormData = options.body instanceof FormData
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     credentials: 'include',
     headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.body && !isFormData
+        ? { 'Content-Type': 'application/json' }
+        : {}),
       ...options.headers,
     },
   })
@@ -82,4 +85,26 @@ export function getCurrentUser() {
 
 export function getDashboard() {
   return request('/dashboard')
+}
+
+export function uploadProfileImage(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request('/users/upload-image', {
+    method: 'POST',
+    body: formData,
+  })
+}
+
+export function uploadVideo(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request('/users/upload-video', {
+    method: 'POST',
+    body: formData,
+  })
+}
+
+export function getUserMedia() {
+  return request('/users/media')
 }

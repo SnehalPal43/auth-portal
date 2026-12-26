@@ -3,6 +3,7 @@ from schemas.user import (
     DashboardSummary,
     UserCreate,
     UserLogin,
+    UserMediaResponse,
     UserResponse,
 )
 
@@ -11,5 +12,6 @@ __all__ = [
     "DashboardSummary",
     "UserCreate",
     "UserLogin",
+    "UserMediaResponse",
     "UserResponse",
 ]
