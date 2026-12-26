@@ -8,7 +8,7 @@
 
 .card {
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -33,28 +33,111 @@
   color: var(--color-text-muted);
 }
 
-.status-panel {
-  border-radius: 8px;
-  padding: 16px;
-  border: 1px solid var(--color-border);
-  margin-bottom: 20px;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.status-loading {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.field input:disabled {
   background-color: var(--color-bg);
+  cursor: not-allowed;
+}
+
+.field input.input-invalid {
+  border-color: var(--color-error-text);
+}
+
+.field input.input-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 64px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-password:hover:not(:disabled) {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.toggle-password:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-error-text);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.status-panel {
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 20px;
 }
 
 .status-connected {
   background-color: var(--color-success-bg);
   border-color: var(--color-success-border);
   color: var(--color-success-text);
-}
-
-.status-degraded {
-  background-color: var(--color-warning-bg);
-  border-color: var(--color-warning-border);
-  color: var(--color-warning-text);
 }
 
 .status-error {
@@ -74,9 +157,10 @@
   font-size: 0.875rem;
 }
 
-.retry-button {
+.primary-button {
   width: 100%;
-  padding: 10px 16px;
+  margin-top: 4px;
+  padding: 11px 16px;
   border: none;
   border-radius: 8px;
   background-color: var(--color-primary);
@@ -87,11 +171,11 @@
   transition: background-color 0.15s ease;
 }
 
-.retry-button:hover:not(:disabled) {
+.primary-button:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
 }
 
-.retry-button:disabled {
+.primary-button:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }

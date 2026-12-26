@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from config import settings
 from database import Base, engine, get_db
 import models  # noqa: F401 - register models on Base.metadata
+from routers import auth_router
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +39,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth_router)
 
 
 @app.get("/")
