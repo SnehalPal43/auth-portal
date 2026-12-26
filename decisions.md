@@ -9,3 +9,7 @@
 | 2026-12-26 | Use `bcrypt` directly (without `passlib`) | `passlib` is unmaintained and breaks with modern `bcrypt` and newer Python versions |
 | 2026-12-26 | Normalize emails to lowercase + `409 Conflict` for duplicates | Prevents case-variant duplicate accounts and follows REST status semantics |
 | 2026-12-26 | Defer React Router until Login/Dashboard | Only the registration page exists right now; avoids adding unused routing dependencies |
+| 2026-12-26 | Use `PyJWT` for HS256 JWT tokens | Lightweight and actively maintained (preferred over unmaintained `python-jose`) |
+| 2026-12-26 | Store JWT in `httpOnly`, `SameSite=Lax` cookie with `COOKIE_SECURE` env flag | Protects tokens from XSS/CSRF; keeps local HTTP dev working and supports HTTPS in prod |
+| 2026-12-26 | Uniform `401` (`"Invalid email or password."`) on login failure | Prevents email enumeration (including >72-byte password check returning `False` in `verify_password`) |
+| 2026-12-26 | Add `react-router-dom` for `/login`, `/register`, `/dashboard` | Standard client-side routing with `ProtectedRoute` gating `/dashboard` |

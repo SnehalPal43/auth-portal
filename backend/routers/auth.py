@@ -1,14 +1,18 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from config import settings
 from database import get_db
+from middleware.auth import get_current_user
 from models.user import User
-from schemas.user import UserCreate, UserResponse
-from services.auth import hash_password
+from schemas.user import UserCreate, UserLogin, UserResponse
+from services.auth import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+INVALID_CREDENTIALS_MESSAGE = "Invalid email or password."
 
 
 @router.post(
@@ -44,3 +48,47 @@ def register_user(payload: UserCreate, db: Session = Depends(get_db)):
 
     db.refresh(user)
     return user
+
+
+@router.post("/login", response_model=UserResponse)
+def login_user(
+    payload: UserLogin,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    user = db.scalar(select(User).where(User.email == payload.email))
+    if user is None or not verify_password(payload.password, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=INVALID_CREDENTIALS_MESSAGE,
+        )
+
+    token, expires_at = create_access_token(user.id)
+    response.set_cookie(
+        key=settings.cookie_name,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        secure=settings.cookie_secure,
+        max_age=settings.jwt_expire_minutes * 60,
+        expires=expires_at,
+        path="/",
+    )
+    return user
+
+
+@router.get("/me", response_model=UserResponse)
+def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+
+@router.post("/logout")
+def logout_user(response: Response):
+    response.delete_cookie(
+        key=settings.cookie_name,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=settings.cookie_secure,
+    )
+    return {"message": "Logged out successfully."}

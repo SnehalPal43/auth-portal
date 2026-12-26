@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { registerUser } from '../services/api'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -158,7 +159,7 @@ function Register() {
           <header className="header">
             <h1>Account Created</h1>
             <p className="subtitle">
-              Your registration succeeded. Login will be added in the next step.
+              Your registration succeeded. You can now log in to your account.
             </p>
           </header>
 
@@ -169,9 +170,12 @@ function Register() {
             </p>
           </div>
 
+          <Link to="/login" className="primary-button button-link">
+            Go to Log In
+          </Link>
           <button
             type="button"
-            className="primary-button"
+            className="secondary-button full-width"
             onClick={handleReset}
           >
             Register Another Account
@@ -332,6 +336,10 @@ function Register() {
             {isSubmitting ? 'Creating Account…' : 'Create Account'}
           </button>
         </form>
+
+        <p className="card-footer">
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
       </section>
     </main>
   )

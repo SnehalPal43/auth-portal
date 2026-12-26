@@ -36,6 +36,25 @@ class UserCreate(BaseModel):
         return value
 
 
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        if isinstance(value, str):
+            return value.strip().lower()
+        return value
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_required(cls, value: str) -> str:
+        if not value:
+            raise ValueError("Password is required.")
+        return value
+
+
 class UserResponse(BaseModel):
     id: int
     name: str
@@ -44,3 +63,15 @@ class UserResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class DashboardSummary(BaseModel):
+    account_status: str
+    auth_method: str
+    profile_image_status: str
+
+
+class DashboardResponse(BaseModel):
+    message: str
+    user: UserResponse
+    summary: DashboardSummary

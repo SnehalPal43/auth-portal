@@ -1,24 +1,5 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
-export async function checkHealth() {
-  const response = await fetch(`${API_BASE_URL}/health`, {
-    credentials: 'include',
-  })
-
-  const data = await response.json().catch(() => null)
-
-  if (!response.ok) {
-    const message =
-      data?.detail || `Backend returned HTTP ${response.status}`
-    const error = new Error(message)
-    error.data = data
-    error.status = response.status
-    throw error
-  }
-
-  return data
-}
-
 function parseApiError(data, status) {
   const fieldErrors = {}
   let message = `Request failed with HTTP ${status}`
@@ -47,14 +28,14 @@ function parseApiError(data, status) {
   return { message, fieldErrors }
 }
 
-export async function registerUser({ name, email, password }) {
-  const response = await fetch(`${API_BASE_URL}/auth/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
     credentials: 'include',
-    body: JSON.stringify({ name, email, password }),
+    headers: {
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...options.headers,
+    },
   })
 
   const data = await response.json().catch(() => null)
@@ -69,4 +50,36 @@ export async function registerUser({ name, email, password }) {
   }
 
   return data
+}
+
+export function checkHealth() {
+  return request('/health')
+}
+
+export function registerUser({ name, email, password }) {
+  return request('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({ name, email, password }),
+  })
+}
+
+export function loginUser({ email, password }) {
+  return request('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  })
+}
+
+export function logoutUser() {
+  return request('/auth/logout', {
+    method: 'POST',
+  })
+}
+
+export function getCurrentUser() {
+  return request('/auth/me')
+}
+
+export function getDashboard() {
+  return request('/dashboard')
 }
